@@ -2,20 +2,20 @@
 
 ## Текущее состояние (Handoff)
 - **Статус**: `In Progress`
-- **Текущая фаза / шаг**: `Phase 5 — Финализация документов, синхронизация [BACKLOG] и Шаг 1`
+- **Текущая фаза / шаг**: `Фаза 1 / Шаг 1 — конфиги готовы и запушены; docker compose build отложен пользователем на позже`
 - **Последнее обновление**: `2026-12-27`
 - **Режим Git**: `Существующий GitHub-репозиторий (SWAGA-AIR/drone-sim-core, ветка main)`
 - **Изоляция выполнения**: `Standard (выкл.)`
-- **Точный следующий шаг**: Синхронизировать `B1`–`B6` в GitHub Issues (`SWAGA-AIR/drone-sim-core`) и Project `#1` (`SWAGA-AIR`), закоммитить утверждённые kickoff-документы и выполнить Шаг 1 (`[NOW]`).
+- **Точный следующий шаг**: Завершить сборку `docker compose build` и smoke-проверку образа (Шаг 1, [#9](https://github.com/SWAGA-AIR/drone-sim-core/issues/9)) позже, либо параллельно начинать Шаг 2 (`uav_interfaces`, [#13](https://github.com/SWAGA-AIR/drone-sim-core/issues/13)) с командой.
 
 ## Выполненные чекпойнты
 - [x] Тихий аудит воркспейса выполнен (`README.md`, `origin/main` = `SWAGA-AIR/drone-sim-core`, macOS `arm64`, установлены `docker` и `gh`)
 - [x] Discovery-интервью завершено (Pragmatic tests, существующий GitHub-репо, Standard isolation, документация в `docs/`)
 - [x] Созданы черновики `AGENTS.md`, `docs/SPEC.md`, `docs/PLAN.md`, `docs/PROGRESS.md`
 - [x] Получено явное одобрение пользователя (Hard Approval Gate)
-- [ ] Локальный коммит утверждённых kickoff-документов
-- [x] Синхронизация `[BACKLOG]` с GitHub Issues (`#1`–`#6` созданы; добавление в Project `#1` ожидает `gh auth refresh -s project`)
-- [ ] Шаг 1: Гигиена репозитория и кроссплатформенный Docker-каркас
+- [x] Локальный коммит утверждённых kickoff-документов (`bb42d4b`)
+- [x] Синхронизация `[BACKLOG]` (`#1`–`#6`) и `[NOW]` (Шаги 1–7: `#9`, `#13`, `#10`, `#12`, `#7`, `#11`, `#8`) с GitHub Issues и канбан-доской [SWAGA-AIR Project #1](https://github.com/orgs/SWAGA-AIR/projects/1)
+- [ ] Шаг 1: Гигиена репозитория и кроссплатформенный Docker-каркас (файлы созданы и проверены `docker compose config`/LF/multi-arch; `docker compose build` и smoke-проверка образа отложены пользователем)
 
 ## Журнал решений (Mini-ADR)
 | Дата | Решение | Обоснование | Рассмотренные альтернативы |
@@ -40,8 +40,4 @@
 - **Доступ `gh` / `docker` в песочнице терминала**: при первичном аудите конфиги `~/.docker/config.json` и `~/.config/gh/config.yml` были недоступны в стандартном sandbox-режиме; для команд `docker build` / `gh` может потребоваться подтверждение пользователя.
 
 ## Блокеры и открытые вопросы
-- Issues `B1`–`B6` созданы (`#1`–`#6`), но для добавления карточек на канбан-доску [SWAGA-AIR Project #1](https://github.com/orgs/SWAGA-AIR/projects/1) текущему токену `gh` не хватает скоупа `project`. Выполните:
-  ```bash
-  gh auth refresh -s project
-  ```
-  после чего можно добавить все 6 карточек командой `gh project item-add 1 --owner SWAGA-AIR --url https://github.com/SWAGA-AIR/drone-sim-core/issues/<N>`.
+- `docker compose build` и дымовая проверка образа (Verification Gate Шага 1, [#9](https://github.com/SWAGA-AIR/drone-sim-core/issues/9)) отложены пользователем на позже — нужно выполнить перед закрытием Шага 1.
