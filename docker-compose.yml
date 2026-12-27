@@ -1,0 +1,25 @@
+services:
+  sim:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: drone-sim-core:jazzy-harmonic
+    container_name: drone-sim-core
+    environment:
+      DISPLAY: ":99"
+      ENABLE_NOVNC: "1"
+      SCREEN_RESOLUTION: "1280x720x24"
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      QT_X11_NO_MITSHM: "1"
+      ROS_DOMAIN_ID: "${ROS_DOMAIN_ID:-0}"
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+    ports:
+      - "6080:6080"
+      - "8765:8765"
+      - "14540:14540/udp"
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    shm_size: "2gb"
